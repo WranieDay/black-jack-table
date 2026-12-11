@@ -40,11 +40,17 @@ def dlr_starting_hand():
 d_starting_hand = dlr_starting_hand()
 print(f'Dealer hand:' , d_starting_hand[0], ', Hidden Card')
 
+def ace_value(hand):
+    hand_values = [card_value(card) for card in hand]
+    while sum(hand_values) > 21 and 11 in hand_values:
+        ace_index = hand_values.index(11)
+        hand_values[ace_index] = 1
+    return hand_values
 
 #telling the value of each card in the players and dealers hand
-plr_hand_values = [card_value(card) for card in plr_starting_hand]
-dlr_hand_values = [card_value(card) for card in d_starting_hand]
-print('Your hand values:', plr_hand_values[0] + plr_hand_values[1])
+plr_hand_values = ace_value(plr_starting_hand)
+dlr_hand_values = ace_value(d_starting_hand)
+print('Your hand values:', sum(plr_hand_values))
 
 #setting up the hit and stand functions for the player
 def plr_hit(player_hand):
@@ -56,3 +62,8 @@ def plr_hit(player_hand):
 def plr_stand(player_hand):
     return player_hand
 
+def dlr_hit(dealer_hand):
+    suit = random.choice(card_deck)
+    pulled_card = random.choice(suit)
+    dealer_hand.append(pulled_card)
+    return dealer_hand
