@@ -27,8 +27,6 @@ def starting_hand():
         pulled_card = random.choice(suit)
         plr_starting_hand.append(pulled_card)
     return plr_starting_hand
-plr_starting_hand = starting_hand()
-print('Your hand:', ', '.join(plr_starting_hand))
 
 def dlr_starting_hand():
     d_starting_hand = []
@@ -37,8 +35,6 @@ def dlr_starting_hand():
         pulled_card = random.choice(suit)
         d_starting_hand.append(pulled_card)
     return d_starting_hand
-d_starting_hand = dlr_starting_hand()
-print(f'Dealer hand:' , d_starting_hand[0], ', Hidden Card')
 
 def ace_value(hand):
     hand_values = [card_value(card) for card in hand]
@@ -47,10 +43,6 @@ def ace_value(hand):
         hand_values[ace_index] = 1
     return hand_values
 
-#telling the value of each card in the players and dealers hand
-plr_hand_values = ace_value(plr_starting_hand)
-dlr_hand_values = ace_value(d_starting_hand)
-print('Your hand values:', sum(plr_hand_values))
 
 #setting up the hit and stand functions for the player
 def plr_hit(player_hand):
@@ -67,3 +59,18 @@ def dlr_hit(dealer_hand):
     pulled_card = random.choice(suit)
     dealer_hand.append(pulled_card)
     return dealer_hand
+
+def compare_hands(player_hand, dealer_hand):
+    player_total = sum(ace_value(player_hand))
+    dealer_total = sum(ace_value(dealer_hand))
+    
+    if player_total > 21:
+        return "Player busts! Dealer wins."
+    elif dealer_total > 21:
+        return "Dealer busts! Player wins."
+    elif player_total > dealer_total:
+        return "Player wins!"
+    elif dealer_total > player_total:
+        return "Dealer wins!"
+    else:
+        return "It's a tie!"
